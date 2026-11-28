@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .container {
+            width: 100%;
+            padding: 25px;
+            background-color: lightyellow;
+            border: 3px solid black;
+            border-radius: 12px;
+        }
+        .box {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        .box img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border: 2px solid #333;
+            border-radius: 6px;
+        }
+       @media (max-width: 480px) {
+            .container {
+                width: 95%;
+                padding: 15px;
+            }
+            .box {
+                grid-template-columns: 1fr;
+            }
+            .box img {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="box">
+            <img src="assets/Screenshot 2026-11-26 at 12.12.30 PM.png" alt="">
+            <img src="assets/Screenshot 2026-11-26 at 12.11.20 PM.png" alt="">
+            <img src="assets/Screenshot 2026-11-26 at 12.11.34 PM.png" alt="">
+            <img src="assets/Screenshot 2026-11-26 at 12.11.55 PM.png" alt="">
+            <img src="assets/WhatsApp Image 2026-11-26 at 12.13.17.jpeg" alt="">
+            <img src="assets/Screenshot 2026-11-26 at 12.12.09 PM.png" alt="">
+            <img src="assets/Screenshot 2026-11-26 at 11.33.47 AM.png" alt="">
+            <img src="assets/WhatsApp Image 2026-11-26 at 12.22.25.jpeg" alt="">
+            <img src="assets/Screenshot 2026-11-26 at 12.11.44 PM.png" alt="">
+        </div>
+    </div>
+</body>
+</html>
