@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div {
+            height: 500px;
+            width: 500px;
+            border: 2px solid black;
+            border-radius: 2px;
+            background:cyan;
+        }
+        .butt {
+            gap:50px;
+            display: inline;
+            margin: 23px;
+            margin-bottom: 0px;
+        }
+    </style>
+</head>
+<body>
+    <button class="butt" onclick="document.getElementById('colors').style.backgroundColor='red'">Click Me to change color</button>
+    <button class="butt" onclick="document.getElementById('colors').style.backgroundColor='pink'">Click Me to change color</button>
+    <button class="butt" onclick="document.getElementById('colors').style.backgroundColor='cyan'">Reset</button>
+    <div id="colors">
+    </div>
+</body>
+</html>

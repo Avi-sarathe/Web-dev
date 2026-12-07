@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apple Snake - Memory &amp; Brain Game!</title>
+    <link rel="stylesheet" href="snake-game.css">
+</head>
+<body>
+    <div class="app-shell">
+        <!-- Top Header & Scoreboard -->
+        <header class="top-bar">
+            <div class="brand">
+                <span class="brand-icon" aria-hidden="true">🐍</span>
+                <div>
+                    <h1>Apple Snake</h1>
+                    <p class="subtitle">Eat Apples &amp; Solve Fun Puzzles!</p>
+                </div>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat-pill apples-pill">
+                    <span class="stat-label">🍎 Apples</span>
+                    <span id="scoreDisplay" class="stat-value">0</span>
+                </div>
+                <div class="stat-pill length-pill">
+                    <span class="stat-label">🐍 Length</span>
+                    <span id="lengthDisplay" class="stat-value">3</span>
+                </div>
+                <div class="stat-pill best-pill">
+                    <span class="stat-label">🏆 Best</span>
+                    <span id="bestDisplay" class="stat-value">0</span>
+                </div>
+                <button id="soundToggleBtn" class="icon-btn" type="button" title="Toggle Sound" aria-label="Toggle Sound">
+                    🔊
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Stage -->
+        <main class="stage">
+            <!-- 1. Welcome / Start Screen -->
+            <section id="startScreen" class="card screen-card active">
+                <div class="hero-badge">🍎 + 🧠 = 🌟</div>
+                <h2>Ready to Play Apple Snake?</h2>
+                <p class="kid-text">
+                    First, <strong>remember the secret clues!</strong><br>
+                    Then guide the hungry snake to eat apples 🍎.<br>
+                    After every apple, answer a fun puzzle to keep growing!
+                </p>
+
+                <div class="mode-picker">
+                    <p class="picker-title">Choose Your Adventure:</p>
+                    <div class="mode-buttons">
+                        <button type="button" class="mode-btn selected" data-mode="little">
+                            <span class="mode-emoji">🐢</span>
+                            <span class="mode-name">Little Explorer</span>
+                            <span class="mode-age">Ages 4–6 • Slower &amp; Easy Math</span>
+                        </button>
+                        <button type="button" class="mode-btn" data-mode="super">
+                            <span class="mode-emoji">🐇</span>
+                            <span class="mode-name">Super Kid</span>
+                            <span class="mode-age">Ages 7–10 • Faster &amp; Fun Math</span>
+                        </button>
+                        <button type="button" class="mode-btn" data-mode="btech">
+                            <span class="mode-emoji">💀</span>
+                            <span class="mode-name">BTech Majdoor</span>
+                            <span class="mode-age">C++ DSA Dry Run • Unfiltered</span>
+                        </button>
+                    </div>
+                </div>
+
+                <button id="startBtn" type="button" class="big-btn primary-btn">
+                    See Secret Clues! 👀
+                </button>
+            </section>
+
+            <!-- 2. Pre-Game Memory Screen -->
+            <section id="memoryScreen" class="card screen-card">
+                <div class="memory-header">
+                    <span class="badge-pill">🧠 Memory Time!</span>
+                    <h2>Remember These Before You Start!</h2>
+                    <p class="kid-text">Look closely! The snake will ask you about these after eating an apple.</p>
+                </div>
+
+                <div class="memory-cards-grid">
+                    <!-- Clue 1: Pattern -->
+                    <div class="clue-box clue-pattern">
+                        <h3>1. Secret Pattern</h3>
+                        <div id="previewPattern" class="pattern-row"></div>
+                        <p class="clue-hint">Remember the exact order!</p>
+                    </div>
+
+                    <!-- Clue 2: Secret Pairs -->
+                    <div class="clue-box clue-pairs">
+                        <h3>2. Secret Friends</h3>
+                        <div id="previewPairs" class="pairs-column"></div>
+                        <p class="clue-hint">Who goes together?</p>
+                    </div>
+
+                    <!-- Clue 3: Lucky Charm -->
+                    <div class="clue-box clue-lucky">
+                        <h3>3. Lucky Toy</h3>
+                        <div id="previewLucky" class="lucky-display"></div>
+                        <p class="clue-hint">Don't forget this one!</p>
+                    </div>
+                </div>
+
+                <div class="memory-timer-wrap">
+                    <div class="timer-bar-bg">
+                        <div id="memoryTimerBar" class="timer-bar-fill"></div>
+                    </div>
+                    <p id="memoryCountdownText" class="timer-label">Memorize! Starting in 10s...</p>
+                </div>
+
+                <button id="readyToPlayBtn" type="button" class="big-btn go-btn">
+                    I Remember! Let's Play! 🚀
+                </button>
+            </section>
+
+            <!-- 3. Gameplay Screen -->
+            <section id="gameScreen" class="game-layout">
+                <div class="canvas-wrapper">
+                    <canvas id="gameCanvas" width="480" height="480"></canvas>
+                    <div id="resumeOverlay" class="resume-overlay hidden">
+                        <span id="resumeText">Get Ready!</span>
+                    </div>
+                </div>
+
+                <aside class="controls-panel card">
+                    <div class="controls-tip">
+                        <strong>How to Move:</strong><br>
+                        Use Arrow Keys ⬆️⬇️⬅️➡️ or tap the big buttons!
+                    </div>
+
+                    <!-- Kid-friendly Touch / Click D-Pad -->
+                    <div class="dpad" aria-label="Direction Controls">
+                        <button type="button" class="dpad-btn up" data-dir="UP" aria-label="Move Up">⬆️</button>
+                        <div class="dpad-middle">
+                            <button type="button" class="dpad-btn left" data-dir="LEFT" aria-label="Move Left">⬅️</button>
+                            <button type="button" class="dpad-btn down" data-dir="DOWN" aria-label="Move Down">⬇️</button>
+                            <button type="button" class="dpad-btn right" data-dir="RIGHT" aria-label="Move Right">➡️</button>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button id="pauseBtn" type="button" class="small-btn">⏸️ Pause</button>
+                        <button id="restartQuickBtn" type="button" class="small-btn">🔄 New Game</button>
+                    </div>
+                </aside>
+            </section>
+        </main>
+    </div>
+
+    <!-- 4. Random Question / Challenge Modal -->
+    <div id="challengeModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="challengeTitle">
+        <div class="modal-card">
+            <div id="challengeTypeBadge" class="challenge-badge">🧠 Memory Quiz!</div>
+            <h2 id="challengeTitle" class="challenge-title">Question goes here</h2>
+            <div id="challengePromptVisual" class="challenge-visual"></div>
+            <pre id="challengeCodeBlock" class="code-block hidden"><code></code></pre>
+
+            <!-- Options container (for Memory & Math) -->
+            <div id="optionsArea" class="options-grid"></div>
+
+            <!-- Match the following container -->
+            <div id="matchArea" class="match-area hidden">
+                <p class="match-instruction">Tap one item on the <strong>Left</strong>, then tap its partner on the <strong>Right</strong>!</p>
+                <div class="match-columns">
+                    <div id="matchLeftCol" class="match-col"></div>
+                    <div id="matchRightCol" class="match-col"></div>
+                </div>
+            </div>
+
+            <div id="challengeFeedback" class="challenge-feedback hidden"></div>
+        </div>
+    </div>
+
+    <!-- 5. Game Over Modal -->
+    <div id="gameOverModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="modal-card gameover-card">
+            <div class="gameover-emoji" id="gameOverEmoji">🌟</div>
+            <h2 id="gameOverTitle">Good Try, Superstar!</h2>
+            <p id="gameOverReason" class="gameover-reason"></p>
+            <div id="correctAnswerReveal" class="answer-reveal hidden"></div>
+
+            <div class="final-stats">
+                <div class="final-stat">
+                    <span>🍎 Apples Eaten</span>
+                    <strong id="finalApples">0</strong>
+                </div>
+                <div class="final-stat">
+                    <span>🐍 Snake Length</span>
+                    <strong id="finalLength">3</strong>
+                </div>
+                <div class="final-stat">
+                    <span>🏆 Best Apples</span>
+                    <strong id="finalBest">0</strong>
+                </div>
+            </div>
+
+            <button id="playAgainBtn" type="button" class="big-btn primary-btn">
+                Play Again! 🎮
+            </button>
+        </div>
+    </div>
+
+    <script src="snake-game.js"></script>
+</body>
+</html>
