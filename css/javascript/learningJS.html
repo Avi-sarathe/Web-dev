@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intro-to-javascript</title>
+    <style>
+        .butt {
+            background-color: blue;
+            padding: 10px 20px;
+            color:black;
+        }
+    </style>
+</head>
+<body>
+
+  <button class="butt" onclick="alert('Hello javascript!')">
+    Show alert
+  </button>
+  <button class="butt" onclick="console.log('Hello World')">Print on console</button>
+  <script>document.write("Welcome to JavaScript!");</script>
+<p id="demo">Old Text</p>
+<script>
+  document.getElementById("demo").innerHTML = "New Text";
+</script>
+</body>
+</html>
